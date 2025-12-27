@@ -1,0 +1,76 @@
+import string
+from collections import Counter
+
+# Sample stopwords (kept small intentionally)
+stopwords = [
+    "the", "is", "and", "a", "an", "to", "in", "of", "for", "on",
+    "with", "as", "at", "this", "that", "it"
+]
+
+def clean_text(text):
+    text = text.lower()
+    for ch in string.punctuation:
+        text = text.replace(ch, "")
+    words = text.split()
+
+    cleaned_words = []
+    for word in words:
+        if word not in stopwords:
+            cleaned_words.append(word)
+
+    return cleaned_words
+
+
+def sentence_stats(text):
+    sentences = text.split(".")
+    sentence_lengths = []
+
+    for s in sentences:
+        words = s.strip().split()
+        if len(words) > 0:
+            sentence_lengths.append(len(words))
+
+    return sentence_lengths
+
+
+def analyze_text(text):
+    words = clean_text(text)
+
+    word_count = len(words)
+    freq = Counter(words)
+    top_5 = freq.most_common(5)
+
+    sentence_lengths = sentence_stats(text)
+
+    return word_count, top_5, sentence_lengths
+
+
+def export_results(word_count, top_5, sentence_lengths):
+    file = open("analysis_result.txt", "w")
+
+    file.write("TEXT ANALYSIS REPORT\n")
+    file.write("-------------------\n")
+    file.write(f"Total Words: {word_count}\n\n")
+
+    file.write("Top 5 Frequent Words:\n")
+    for word, count in top_5:
+        file.write(f"{word} : {count}\n")
+
+    file.write("\nSentence Lengths:\n")
+    file.write(str(sentence_lengths))
+
+    file.close()
+
+
+# -------- MAIN PROGRAM --------
+if __name__ == "__main__":
+    paragraph = input("Enter a paragraph:\n")
+
+    word_count, top_5, sentence_lengths = analyze_text(paragraph)
+
+    print("\nWord Count:", word_count)
+    print("Top 5 Words:", top_5)
+    print("Sentence Lengths:", sentence_lengths)
+
+    export_results(word_count, top_5, sentence_lengths)
+    print("\nResults exported to analysis_result.txt")

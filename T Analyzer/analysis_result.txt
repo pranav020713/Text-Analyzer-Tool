@@ -1,0 +1,13 @@
+TEXT ANALYSIS REPORT
+-------------------
+Total Words: 46
+
+Top 5 Frequent Words:
+rain : 2
+falling : 2
+glowed : 2
+slowly : 2
+slow : 2
+
+Sentence Lengths:
+[60]
